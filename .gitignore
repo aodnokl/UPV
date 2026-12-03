@@ -24,6 +24,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 venv/
+.venv312
 .venv/
 env/
 .pytest_cache/
