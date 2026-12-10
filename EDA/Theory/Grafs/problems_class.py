@@ -1,3 +1,4 @@
+
 class DiGraph:
     
     def __init__(self):
@@ -15,8 +16,7 @@ class DiGraph:
         return len(self._adj[u])
 
     def in_degree(self, u): # VERY costly!
-        return sum(1 for (w,weight) in lst
-                   for lst in self._adj.values() if w == u)
+        return sum(1 for lst in self._adj.values() for (w, weight) in lst if w == u)
     
     def number_of_edges(self): # |A|
         return sum(self.out_degree(u) for u in self.nodes())
@@ -39,7 +39,7 @@ class DiGraph:
                     return weight
 
     def transpose(self):
-        resul = Digraph()
+        resul = DiGraph()
         for u in self.nodes():
             for v,w in self._adj[u]:
                 resul.add_edge(v, u, w)
@@ -50,7 +50,7 @@ class DiGraph:
     def mismo_grado(self):
         count = 0
         for u in self._adj:
-            if self.in_degree(u) -- self.out_degree(u):
+            if self.in_degree(u) == self.out_degree(u):
                 count += 1
         return count
 
@@ -81,9 +81,9 @@ class DiGraph:
             if v not in self._adj:
                 return False
 
-        for i in range(len(vettices_list) - 1):
-            u = vetcices_list[i]
-            v = vetcices_list[i + 1]
+        for i in range(len(vertice_list) - 1):
+            u = vertice_list[i]
+            v = vertice_list[i + 1]
 
             if not any(destino == v for destino, _ in self._adj[u]):
                 return False
@@ -92,7 +92,10 @@ class DiGraph:
 
     # El mismo problema pero sin usar el any y usando ya funcion existente como la has_edge
     def es_camino_facil(self, camino):
-        for i in range(len(camino) - 1)
+        if len(camino) == 0:
+            raise ValueError
+
+        for i in range(len(camino) - 1):
             u = camino[i]
             v = camino[i + 1]
 
@@ -108,12 +111,12 @@ class DiGraph:
 
         # Caso de que sea solo un veritce entonces su peso es 0
         if len(camino) == 1:
-            if camino[0] in self._adf:
+            if camino[0] in self._adj:
                 return 0
-        return None
+            return None
         
         peso_total = 0
-        for i in renge(len(camino) - 1):
+        for i in range(len(camino) - 1):
             u = camino[i]
             v = camino[i + 1]
 
@@ -124,6 +127,5 @@ class DiGraph:
 
         return peso_total
 
-
-
-        
+    def has_edge(self, u, v):
+        return self.weight_edge(u, v) is not None
